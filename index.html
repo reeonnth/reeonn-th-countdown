@@ -32,9 +32,10 @@
     body {
       margin: 0;
       min-height: 100vh;
+      min-height: 100svh;
       display: grid;
       place-items: center;
-      padding: 28px 18px;
+      padding: 14px 18px;
       color: var(--navy);
       font-family: "Montserrat", sans-serif;
       background:
@@ -43,18 +44,29 @@
         linear-gradient(135deg, #EAF4FF 0%, var(--pastel-blue) 100%);
     }
 
-    .wrap { width: min(900px, 100%); }
+    .wrap { width: min(1120px, 100%); }
 
     .card {
       position: relative;
       overflow: hidden;
       text-align: center;
-      padding: clamp(28px, 6vw, 64px);
+      padding: clamp(18px, 3vh, 34px) clamp(20px, 3vw, 42px);
       border: 1px solid rgba(255,255,255,.82);
-      border-radius: 30px;
-      background: rgba(255,255,255,.86);
+      border-radius: 26px;
+      background: rgba(255,255,255,.88);
       box-shadow: var(--shadow);
       isolation: isolate;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(260px, .82fr);
+      grid-template-areas:
+        "heading banner"
+        "subtitle banner"
+        "timer banner"
+        "date banner"
+        "footer banner";
+      align-items: center;
+      column-gap: clamp(18px, 3vw, 42px);
+      row-gap: 5px;
     }
 
     .card::before, .card::after {
@@ -66,37 +78,41 @@
     }
     .card::before { width: 230px; height: 230px; top: -135px; left: -100px; }
     .card::after { width: 260px; height: 260px; right: -150px; bottom: -165px; }
-h1 {
-      margin: 12px 0 10px;
+
+    h1 {
+      grid-area: heading;
+      margin: 0;
       color: var(--navy);
-      font-size: clamp(30px, 6vw, 54px);
-      line-height: 1.12;
+      font-size: clamp(28px, 3.3vw, 46px);
+      line-height: 1.1;
       font-weight: 800;
       letter-spacing: -.045em;
     }
 
     .subtitle {
-      margin: 0 auto 34px;
-      max-width: 580px;
+      grid-area: subtitle;
+      margin: 0 auto;
+      max-width: 520px;
       color: var(--ink-soft);
-      font-size: clamp(13px, 2vw, 15px);
-      line-height: 1.8;
+      font-size: clamp(11px, 1.2vw, 14px);
+      line-height: 1.5;
       font-weight: 500;
     }
 
     .timer {
+      grid-area: timer;
       display: grid;
-      grid-template-columns: minmax(240px, 460px);
+      grid-template-columns: minmax(0, 1fr);
       justify-content: center;
-      gap: 12px;
-      max-width: 760px;
-      margin: 8px auto 28px;
+      gap: 8px;
+      width: min(100%, 470px);
+      margin: 2px auto;
     }
 
     .unit {
-      padding: 34px 20px 30px;
+      padding: clamp(10px, 2vh, 22px) 14px;
       border: 1px solid rgba(24, 59, 101, .14);
-      border-radius: 22px;
+      border-radius: 20px;
       background: linear-gradient(180deg, #FFFFFF 0%, #F2F8FF 100%);
       box-shadow: 0 12px 30px rgba(24,59,101,.09);
     }
@@ -104,35 +120,37 @@ h1 {
     .num {
       display: block;
       color: var(--navy);
-      font-size: clamp(112px, 18vw, 172px);
-      line-height: .98;
+      font-size: clamp(76px, 10vw, 132px);
+      line-height: .9;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
 
     .label {
       display: block;
-      margin-top: 14px;
+      margin-top: 8px;
       color: #6F8AA8;
-      font-size: 13px;
+      font-size: 11px;
       letter-spacing: .22em;
       font-weight: 800;
     }
 
     .date {
+      grid-area: date;
       color: var(--navy);
-      font-size: 11px;
-      line-height: 1.8;
-      letter-spacing: .11em;
+      font-size: 10px;
+      line-height: 1.5;
+      letter-spacing: .09em;
       font-weight: 700;
     }
 
     .footer {
-      margin-top: 25px;
+      grid-area: footer;
+      margin-top: 2px;
       color: #6F8AA8;
-      font-size: 10px;
-      line-height: 1.8;
-      letter-spacing: .13em;
+      font-size: 9px;
+      line-height: 1.5;
+      letter-spacing: .12em;
       font-weight: 600;
     }
 
@@ -224,44 +242,71 @@ h1 {
 
 
     .activity-banner {
-      width: min(100%, 560px);
-      margin: 0 auto 30px;
+      grid-area: banner;
+      width: 100%;
+      height: min(68svh, 650px);
+      margin: 0 auto;
       overflow: hidden;
       border: 1px solid var(--line);
-      border-radius: 20px;
+      border-radius: 18px;
       background: #FFFFFF;
       box-shadow: 0 12px 32px rgba(24,59,101,.10);
+      display: grid;
+      place-items: center;
     }
 
     .activity-banner img {
       display: block;
       width: 100%;
-      height: auto;
+      height: 100%;
       object-fit: contain;
     }
 
-    @media (max-width: 560px) {
-      .timer { grid-template-columns: minmax(200px, 300px); margin: 6px auto 22px; }
-      .unit { padding: 26px 12px 22px; border-radius: 18px; }
-      .num { font-size: clamp(100px, 25vw, 138px); }
-      .label { font-size: 12px; margin-top: 12px; }
-
-      .activity-banner {
-        width: 100%;
-        margin-bottom: 23px;
-        border-radius: 15px;
+    @media (max-width: 700px) {
+      body {
+        padding: 8px 9px;
+        min-height: 100vh;
+        min-height: 100svh;
       }
+      .wrap { width: min(520px, 100%); }
+      .card {
+        padding: 15px 13px 13px;
+        border-radius: 19px;
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+          "heading"
+          "subtitle"
+          "timer"
+          "banner"
+          "date"
+          "footer";
+        row-gap: 5px;
+      }
+      h1 { font-size: clamp(23px, 6.2vw, 32px); }
+      .subtitle { font-size: 10px; line-height: 1.35; }
+      .timer { width: min(100%, 310px); margin: 2px auto 5px; }
+      .unit { padding: 8px 8px 7px; border-radius: 14px; }
+      .num { font-size: clamp(68px, 19vw, 104px); line-height: .88; }
+      .label { margin-top: 5px; font-size: 9px; }
+      .activity-banner {
+        width: auto;
+        max-width: 100%;
+        height: min(34svh, 270px);
+        border-radius: 12px;
+      }
+      .activity-banner img { width: auto; max-width: 100%; height: 100%; }
+      .date { font-size: 9px; }
+      .footer { font-size: 8px; }
+      .fields { grid-template-columns: 1fr; }
+      .admin { padding: 12px; margin-top: 8px; }
     }
 
-    @media (max-width: 560px) {
-      body { padding: 16px 12px; }
-      .card { padding: 34px 16px 30px; border-radius: 23px; }
-.timer { gap: 7px; }
-      .unit { padding: 16px 3px 14px; border-radius: 13px; }
-      .label { font-size: 7px; letter-spacing: .1em; }
-      .fields { grid-template-columns: 1fr; }
-      .date { font-size: 9px; }
-      .admin { padding: 15px; }
+    @media (max-height: 700px) and (min-width: 701px) {
+      .card { padding-top: 12px; padding-bottom: 12px; row-gap: 2px; }
+      .activity-banner { height: 62svh; }
+      .num { font-size: clamp(68px, 8vw, 106px); }
+      .unit { padding: 8px 12px; }
+      h1 { font-size: clamp(25px, 3vw, 38px); }
     }
 
     @media (prefers-reduced-motion: reduce) {
