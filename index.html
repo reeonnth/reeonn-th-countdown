@@ -86,36 +86,36 @@ h1 {
 
     .timer {
       display: grid;
-      grid-template-columns: minmax(150px, 230px);
+      grid-template-columns: minmax(240px, 460px);
       justify-content: center;
       gap: 12px;
-      max-width: 700px;
-      margin: 0 auto 26px;
+      max-width: 760px;
+      margin: 8px auto 28px;
     }
 
     .unit {
-      padding: 22px 8px 19px;
-      border: 1px solid var(--line);
-      border-radius: 18px;
+      padding: 34px 20px 30px;
+      border: 1px solid rgba(24, 59, 101, .14);
+      border-radius: 22px;
       background: linear-gradient(180deg, #FFFFFF 0%, #F2F8FF 100%);
-      box-shadow: 0 8px 24px rgba(24,59,101,.055);
+      box-shadow: 0 12px 30px rgba(24,59,101,.09);
     }
 
     .num {
       display: block;
       color: var(--navy);
-      font-size: clamp(29px, 6vw, 54px);
-      line-height: 1.1;
+      font-size: clamp(112px, 18vw, 172px);
+      line-height: .98;
       font-weight: 800;
       font-variant-numeric: tabular-nums;
     }
 
     .label {
       display: block;
-      margin-top: 9px;
+      margin-top: 14px;
       color: #6F8AA8;
-      font-size: 9px;
-      letter-spacing: .17em;
+      font-size: 13px;
+      letter-spacing: .22em;
       font-weight: 800;
     }
 
@@ -241,6 +241,11 @@ h1 {
     }
 
     @media (max-width: 560px) {
+      .timer { grid-template-columns: minmax(200px, 300px); margin: 6px auto 22px; }
+      .unit { padding: 26px 12px 22px; border-radius: 18px; }
+      .num { font-size: clamp(100px, 25vw, 138px); }
+      .label { font-size: 12px; margin-top: 12px; }
+
       .activity-banner {
         width: 100%;
         margin-bottom: 23px;
@@ -270,15 +275,15 @@ h1 {
     <section class="card" aria-labelledby="eventTitle">
 <h1 id="eventTitle">REEONN Birthday 2027</h1>
       <p class="subtitle">Let's count down to the special day together. 🤍</p>
+      <div class="timer" aria-label="Days remaining" aria-live="off">
+        <div class="unit"><span class="num" id="days">000</span><span class="label">DAYS</span></div>
+      </div>
+
+      
 
       <section class="activity-banner" aria-label=" activity banner">
         <img src="assets/activity-banner.webp" alt=" activity banner: Twenty Onn With Reeonn">
       </section>
-
-
-      <div class="timer" aria-label="Days remaining" aria-live="off">
-        <div class="unit"><span class="num" id="days">000</span><span class="label">DAYS</span></div>
-      </div>
 
       <div class="date" id="eventDate">22 JANUARY 2027 · 00:00 (THAILAND TIME)</div>
       <div class="footer">COUNTING DOWN TO SPECIAL MOMENTS</div>
