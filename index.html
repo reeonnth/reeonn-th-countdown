@@ -86,7 +86,8 @@ h1 {
 
     .timer {
       display: grid;
-      grid-template-columns: repeat(4, minmax(0, 1fr));
+      grid-template-columns: minmax(150px, 230px);
+      justify-content: center;
       gap: 12px;
       max-width: 700px;
       margin: 0 auto 26px;
@@ -275,11 +276,8 @@ h1 {
       </section>
 
 
-      <div class="timer" aria-label="Countdown" aria-live="off">
+      <div class="timer" aria-label="Days remaining" aria-live="off">
         <div class="unit"><span class="num" id="days">000</span><span class="label">DAYS</span></div>
-        <div class="unit"><span class="num" id="hours">00</span><span class="label">HOURS</span></div>
-        <div class="unit"><span class="num" id="minutes">00</span><span class="label">MINUTES</span></div>
-        <div class="unit"><span class="num" id="seconds">00</span><span class="label">SECONDS</span></div>
       </div>
 
       <div class="date" id="eventDate">22 JANUARY 2027 · 00:00 (THAILAND TIME)</div>
@@ -330,24 +328,13 @@ h1 {
         const diff = target.getTime() - Date.now();
 
         if (diff <= 0) {
-          $("days").textContent = "000";
-          $("hours").textContent = "00";
-          $("minutes").textContent = "00";
-          $("seconds").textContent = "00";
+          $("days").textContent = "0";
           return;
         }
 
-        let seconds = Math.floor(diff / 1000);
-        const days = Math.floor(seconds / 86400);
-        seconds %= 86400;
-        const hours = Math.floor(seconds / 3600) % 24;
-        const minutes = Math.floor(seconds / 60) % 60;
-        const secs = seconds % 60;
-
-        $("days").textContent = pad(days, 3);
-        $("hours").textContent = pad(hours);
-        $("minutes").textContent = pad(minutes);
-        $("seconds").textContent = pad(secs);
+        // Show whole days remaining; the count decreases when a full day elapses.
+        const days = Math.ceil(diff / 86400000);
+        $("days").textContent = String(days);
       }
 
       function formatDate(value) {
@@ -356,9 +343,6 @@ h1 {
           day: "2-digit",
           month: "long",
           year: "numeric",
-          hour: "2-digit",
-          minute: "2-digit",
-          hour12: false,
           timeZone: "Asia/Bangkok"
         }).format(d).toUpperCase();
       }
@@ -366,7 +350,7 @@ h1 {
       function setEvent(title, date) {
         currentTitle = title;
         $("eventTitle").textContent = title;
-        $("eventDate").textContent = formatDate(date) + " (THAILAND TIME)";
+        $("eventDate").textContent = formatDate(date);
         document.title = title;
         target = parseThaiDate(date);
         render();
